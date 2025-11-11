@@ -91,7 +91,7 @@ function changeStatus(value,row){
         url: "update-task.php",
         data: {task_name:value},
         success: function (data) {
-            if(data=='1'){
+            if(data.trim()=='1'){
                 Swal.fire({
                     title: "Success",
                     icon: "success",
@@ -173,7 +173,7 @@ $(document).on('click', '#delete-btn1', function() {
                 url: 'delete.php',
                 data: { id: id },
                 success: function(data) {
-                  if(data === '1'){
+                  if(data.trim() === '1'){
                       Swal.fire("Deleted!", "Your record has been deleted.", "success");
                     //   btn.closest('tr').remove();
                     $('#row_' + id).remove();            

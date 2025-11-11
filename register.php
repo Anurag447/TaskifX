@@ -26,8 +26,95 @@
   <script src="https://oss.maxcdn.com/html5shiv/3.7.3/html5shiv.min.js"></script>
   <script src="https://oss.maxcdn.com/respond/1.4.2/respond.min.js"></script>
   <![endif]-->
+
+  <style>
+    .body1 {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-color: rgba(0, 0, 0, 0.7);
+      z-index: 9999;
+      display: none;
+      justify-content: center;
+      align-items: center;
+    }
+
+    /* body {
+  height: 100vh;
+  display: grid;
+  place-items: center;
+  background: black;
+} */
+    .circle {
+      --number: 16;
+      --angle: calc(360deg / var(--number));
+      --hue: 160;
+      --thickness: 15px;
+      --length: calc(var(--thickness) * 10);
+      --distance: calc(var(--thickness) * -4);
+      --duration: 2s;
+
+      grid-area: 1/1;
+      width: var(--length);
+      height: var(--thickness);
+      border-radius: calc(var(--thickness) / 2);
+      background: hsl(160, 100%, 51%);
+      transform: rotate(calc(var(--index) * var(--angle))) translateY(var(--distance));
+      animation: changeColor calc(var(--duration) * 1) linear infinite,
+        changeOpacity var(--duration) linear infinite;
+      animation-delay: calc((var(--duration) / var(--number)) * var(--index) * 0.1),
+        calc((var(--duration) / var(--number)) * var(--index) * 0.5);
+      mix-blend-mode: plus-lighter;
+    }
+
+    @keyframes changeColor {
+
+      0%,
+      100% {
+        background: hsl(var(--hue), 100%, 51%);
+      }
+
+      50% {
+        background: hsl(calc(var(--hue) + 180), 100%, 51%);
+      }
+    }
+
+    @keyframes changeOpacity {
+
+      0%,
+      100% {
+        opacity: 1;
+      }
+
+      /* NB : A small amount of opacity gives also good results */
+      30%,
+      80% {
+        opacity: 0;
+      }
+    }
+  </style>
 </head>
 <body class="hold-transition register-page">
+<div class="body1">
+      <div class="circle" style="--index: 0;"></div>
+      <div class="circle" style="--index: 1;"></div>
+      <div class="circle" style="--index: 2;"></div>
+      <div class="circle" style="--index: 3;"></div>
+      <div class="circle" style="--index: 4;"></div>
+      <div class="circle" style="--index: 5;"></div>
+      <div class="circle" style="--index: 6;"></div>
+      <div class="circle" style="--index: 7;"></div>
+      <div class="circle" style="--index: 8;"></div>
+      <div class="circle" style="--index: 9;"></div>
+      <div class="circle" style="--index: 10;"></div>
+      <div class="circle" style="--index: 11;"></div>
+      <div class="circle" style="--index: 12;"></div>
+      <div class="circle" style="--index: 13;"></div>
+      <div class="circle" style="--index: 14;"></div>
+      <div class="circle" style="--index: 15;"></div>
+    </div>
 <div class="register-box">
   <!-- <div class="register-logo">
     <a href="assets/index2.html"><b>Admin</b>LTE</a>
@@ -97,6 +184,7 @@ https://cdn.jsdelivr.net/npm/sweetalert2@11.23.0/dist/sweetalert2.all.min.js
   });
   
   $('#myform').submit(function(e) {
+    $('.body1').css('display', 'grid');
             e.preventDefault();
             console.log($(this));
             let status = false;
@@ -134,7 +222,8 @@ https://cdn.jsdelivr.net/npm/sweetalert2@11.23.0/dist/sweetalert2.all.min.js
                 url: $("#myform").attr('action'),
                 data: $('#myform').serialize(),
                 success: function(response) {
-                    if (response == 'true') { 
+                    if (response.trim() == 'true') { 
+                      $('.body1').css('display', 'none');
                         Swal.fire({
                             title: "Success",
                             icon: "success",

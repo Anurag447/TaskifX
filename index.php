@@ -68,7 +68,8 @@ if(isset($_SESSION['error'])){
 
     <!-- /.social-auth-links -->
 
-    <a href="#"> Forgot  Password</a><br>
+    <a href="forgetPassword.php"> Forgot  Password via OTP</a><br>
+     <a href="pass/index.php"> Forgot  Password via Link</a><br>
     <a href="register.php" class="text-center">Register</a>
 
   </div>
